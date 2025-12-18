@@ -13,8 +13,8 @@ class Notification {
     }
 
     getFormattedTimestamp() {
-        const month = String(this.timestamp.getMonth() + 1).padStart(2, '0')
-        const day = String(this.timestamp.getDate()).padStart(2, '0')
+        const month = String(this.timestamp.getUTCMonth() + 1).padStart(2, '0')
+        const day = String(this.timestamp.getUTCDate()).padStart(2, '0')
         const year = this.timestamp.getFullYear()
         return `${month}/${day}/${year}`
     }

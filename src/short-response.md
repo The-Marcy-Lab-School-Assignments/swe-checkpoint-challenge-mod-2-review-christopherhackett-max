@@ -15,12 +15,12 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. A `House` and a `Room` have a composition relationship because a house is made up of rooms.
+2. A `Bicycle` and a `Vehicle` have an inheritance relationship because a bike is a type of vehicle
+3. A `School` and a `Teacher` have a composition relationship because a school has multiple teachers
+4. A `Penguin` and a `Bird` have an inheritance relationship because a penguin is a type of bird
+5. An `Order` and an`OrderItem` have a composition relationship because an order contains many order items
+6. A `CheckingAccount` and a `BankAccount` have an inheritance relationship because a checking account is a type of bank account
 
 ---
 
@@ -34,9 +34,9 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a) The purpose of making property private is to restrict access to it outside of the class and instances of that class.
 
-b) Your response...
+b) If `books` and `checkedOut` were public then they could be accessed outside of the instance, allowing them to be mutated. This can cause situations like accidental mutation or someone who wouldn't normally be allowed to, changing the data.
 
 ---
 
@@ -80,12 +80,41 @@ c) Explain why the `withdraw` method in the original code has a logic flaw, and 
 
 ### Response 3
 
-a) Your response...
+a) The `this.balance` and `this.transations` properties should be private. This would make it so the only things allowed to change these properties are the methods meant to do so.
 
 b) Your rewritten class...
 
 ```js
-// Write your fixed BankAccount class here
+class BankAccount {
+  #balance;
+  #transactions = []
+  constructor(ownerName, initialBalance) {
+    this.ownerName = ownerName;
+    this.#balance = initialBalance;
+  }
+
+  get balance() {
+    return ...this.#balance
+  }
+
+  get transactions() {
+    return [...this.#transactions]
+  }
+
+  deposit(amount) {
+    this.#balance += amount;
+    this.#transactions.push({ type: 'deposit', amount });
+  }
+
+  withdraw(amount) {
+    if(amount > this.#balance) {
+      return
+    }
+    this.#balance -= amount;
+    this.#transactions.push({ type: 'withdrawal', amount });
+  }
+}
+
 ```
 
-c) Your response...
+c) The logic flaw in `Withdraw(amount)` is that it doesn't check if the given amount is more than the current balance. If it is, you would end up with a negative balance.
